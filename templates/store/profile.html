@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Особистий кабінет</h1>
+<p>Ви увійшли як: <strong>{{ user.username }}</strong></p>
+<p>Email: {{ user.email|default:"не вказано" }}</p>
+<p>Тут у майбутньому можна додати історію замовлень, адреси доставки тощо.</p>
+{% endblock %}

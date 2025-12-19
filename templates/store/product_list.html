@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">Телевізори</h1>
+
+{% if tvs %}
+  <div class="row g-4">
+    {% for tv in tvs %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          {% if tv.image %}
+            <img src="{{ tv.image.url }}" class="card-img-top" alt="{{ tv.name }}">
+          {% else %}
+            <div class="card-img-top d-flex align-items-center justify-content-center bg-secondary text-white"
+                 style="height: 180px;">
+              Немає картинки
+            </div>
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ tv.brand }} {{ tv.name }}</h5>
+            <p class="card-text mb-1">
+              {{ tv.diagonal }}″ • {{ tv.resolution }}
+            </p>
+            <p class="fw-bold mb-2">{{ tv.price }} ₽</p>
+            <span class="badge {% if tv.in_stock %}bg-success{% else %}bg-danger{% endif %} mb-2">
+              {% if tv.in_stock %}В наявності{% else %}Немає в наявності{% endif %}
+            </span>
+            <a href="{% url 'store:product_detail' tv.pk %}" class="btn btn-primary mt-auto">
+              Додатково
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Товару поки немає.</p>
+{% endif %}
+{% endblock %}
